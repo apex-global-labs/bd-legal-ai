@@ -1,0 +1,57 @@
+name: Phase 1 Browser Regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - "tests/**"
+      - "playwright.config.js"
+      - ".github/workflows/phase1-browser-regression.yml"
+  push:
+    branches: [feat/phase-1-foundation-dashboard]
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - "tests/**"
+      - "playwright.config.js"
+      - ".github/workflows/phase1-browser-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase1-browser-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-regression:
+    name: Chromium • 375 / 390 / Desktop
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run browser regression
+        run: npx playwright test
+      - name: Upload failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-browser-regression-failure
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
