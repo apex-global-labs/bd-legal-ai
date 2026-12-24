@@ -90,6 +90,6 @@ test("reduced-motion preference disables decorative motion", async ({ page }) =>
     duration: getComputedStyle(element).animationDuration,
     transition: getComputedStyle(document.querySelector(".hero-cta")).transitionDuration,
   }));
-  expect(motion.duration).toBe("1e-05s");
+  expect(motion.duration).toBe("0s");
   expect(motion.transition).toBe("0s");
 });
