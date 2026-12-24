@@ -35,7 +35,7 @@ test("sidebar navigation updates active state and browser history", async ({ pag
 test("mobile drawer opens, traps focus, and closes with Escape restoring focus", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  const menu = page.getByRole("button", { name: "মেনু খুলুন" });
+  const menu = page.locator("#menu-toggle");
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#sidebar-backdrop")).toBeVisible();
