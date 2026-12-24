@@ -93,3 +93,29 @@ test("reduced-motion preference disables decorative motion", async ({ page }) =>
   expect(motion.duration).toBe("0s");
   expect(motion.transition).toBe("0s");
 });
+
+test("closed mobile sidebar is removed from keyboard interaction", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const sidebar = page.locator("#sidebar");
+  const menu = page.locator("#menu-toggle");
+  await expect(sidebar).toHaveJSProperty("inert", true);
+  await menu.focus();
+  await page.keyboard.press("Tab");
+  await expect(sidebar.locator(".brand")).not.toBeFocused();
+  await menu.click();
+  await expect(sidebar).toHaveJSProperty("inert", false);
+  await page.keyboard.press("Escape");
+  await expect(sidebar).toHaveJSProperty("inert", true);
+});
+
+test("dashboard loads without third-party network dependencies", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const externalRequests = await page.evaluate(() =>
+    performance.getEntriesByType("resource")
+      .map(entry => new URL(entry.name, location.href).origin)
+      .filter(origin => origin !== location.origin)
+  );
+  expect(externalRequests).toEqual([]);
+});
