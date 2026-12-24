@@ -18,5 +18,8 @@ Responsive dashboard shell, navigation, document-category overview, roadmap, the
 - পরবর্তী ধাপে browser-local AI ও IndexedDB ভিত্তিক knowledge store
 - CR, GR, FIR, CD, আবেদন ও অন্যান্য নথির workflow
 
-## Privacy
-এই repository-তে user documents, sample case files, ব্যক্তিগত তথ্য বা sensitive legal material commit করবেন না। Privacy/security controls পরবর্তী phases-এ যাচাই করা হবে।
+## Privacy ও নিরাপত্তা (Phase 1 সীমা)
+- বর্তমান dashboard কোনো legal document, case data বা user input সংগ্রহ/সংরক্ষণ করে না; theme preference ছাড়া localStorage-এ কোনো user data লেখা হয় না।
+- Google Fonts বা অন্য third-party runtime dependency ব্যবহার করা হয় না; UI font device-এর locally available font fallback ব্যবহার করে।
+- এই সীমিত dashboard-কে পূর্ণাঙ্গ secure legal-document system হিসেবে গণ্য করা যাবে না। Authentication, encryption, secure document storage, backup, threat modeling ও deployment security এখনো implement/verify করা হয়নি।
+- এই repository-তে user documents, sample case files, ব্যক্তিগত তথ্য বা sensitive legal material commit করবেন না।
