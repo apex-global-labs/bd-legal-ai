@@ -10,7 +10,7 @@ let toastTimer;
 function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
 function syncPage(page){if(!pageLabels[page])page="dashboard";pageName.textContent=pageLabels[page];document.querySelectorAll(".nav-link[data-page]").forEach(link=>{const active=link.dataset.page===page;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")});return page}
 function closeMenu({restoreFocus=false}={}){sidebar.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","মেনু খুলুন");menuBackdrop.hidden=true;if(restoreFocus&&window.matchMedia("(max-width: 720px)").matches)menuToggle.focus()}
-function openMenu(){sidebar.classList.add("open");menuToggle.setAttribute("aria-expanded","true");menuToggle.setAttribute("aria-label","মেনু বন্ধ করুন");menuBackdrop.hidden=false;sidebar.querySelector(".nav-link")?.focus()}
+function openMenu(){sidebar.classList.add("open");menuToggle.setAttribute("aria-expanded","true");menuToggle.setAttribute("aria-label","মেনু বন্ধ করুন");menuBackdrop.hidden=false;sidebar.querySelector(".brand")?.focus()}
 function navigate(page){page=syncPage(page);if(page!=="dashboard")showToast(pageLabels[page]+" — এই অংশ Phase 1-এ UI placeholder।");closeMenu();if(location.hash!=="#"+page)location.hash=page}
 document.querySelectorAll(".nav-link[data-page]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();navigate(link.dataset.page)}));
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.go)));
@@ -23,4 +23,4 @@ let savedTheme=null;try{savedTheme=localStorage.getItem(themeStorageKey)}catch(e
 applyTheme(savedTheme==="dark"?"dark":"light");
 themeToggle.addEventListener("click",()=>{const next=document.body.classList.contains("dark")?"light":"dark";applyTheme(next,{persist:true});showToast(next==="dark"?"Dark theme":"Light theme")});
 window.addEventListener("hashchange",()=>syncPage(location.hash.slice(1)));
-const initialPage=location.hash.slice(1);syncPage(pageLabels[initialPage]?initialPage:"dashboard");
+const initialPage=location.hash.slice(1);syncPage(pageLabels[initialPage]?initialPage:"dashboard");if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#dashboard");
