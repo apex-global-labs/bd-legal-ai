@@ -40,7 +40,7 @@ test("mobile drawer opens, traps focus, and closes with Escape restoring focus",
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#sidebar-backdrop")).toBeVisible();
   const navLinks = page.locator("#sidebar .nav-link");
-  await expect(navLinks.first()).toBeFocused();
+  await expect(page.locator("#sidebar .brand")).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(page.locator("#sidebar [data-page='settings']")).toBeFocused();
   await page.keyboard.press("Escape");
