@@ -1,0 +1,10 @@
+{
+  "name": "BD Legal AI — Bangladesh Legal Drafting Assistant",
+  "short_name": "BD Legal AI",
+  "description": "বাংলা Unicode-first আইনি ও দাপ্তরিক নথি সহায়ক",
+  "lang": "bn",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101a2d"
+}
