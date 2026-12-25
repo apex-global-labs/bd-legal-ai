@@ -217,7 +217,7 @@ test("TXT import preserves Bengali UTF-8 content locally", async ({ page }) => {
 
 test("DOCX import preserves paragraph breaks and Bengali Unicode", async ({ page }) => {
   await page.goto("/#new-document");
-  const xml = '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>প্রথম অনুচ্ছেদ</w:t></w:r></w:p><w:p><w:r><w:t>দ্বিতীয় অনুচ্ছেদ</w:t></w:r></w:p></w:body></w:document>';
+  const xml = '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>মামলার বিবরণ</w:t></w:r></w:p><w:p><w:r><w:t>প্রথম অনুচ্ছেদ</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p><w:r><w:t>তারিখ</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>বিবরণ</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:p><w:r><w:t>২৫/১২/২০২৬</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>ঘটনার নোট</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>দ্বিতীয় অনুচ্ছেদ</w:t></w:r></w:p></w:body></w:document>';
   await page.locator("#document-import").setInputFiles({ name: "case.docx", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", buffer: makeStoredDocxFixture(xml) });
   await page.locator("#document-import-btn").click();
   await expect(page.locator("#draft-editor")).toHaveValue("প্রথম অনুচ্ছেদ\nদ্বিতীয় অনুচ্ছেদ");
@@ -254,7 +254,7 @@ test("structured legal template library keeps all six document categories availa
     await expect(page.locator("[data-template]").filter({ hasText: label })).toBeVisible();
   }
   await page.locator("[data-template='CD / Case Diary']").click();
-  await expect(page.locator("#draft-editor")).toContainText("তদন্ত কার্যক্রমের নোট");
+  await expect(page.locator("#draft-editor")).toHaveValue(/তদন্ত কার্যক্রমের নোট/);
   const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 });
