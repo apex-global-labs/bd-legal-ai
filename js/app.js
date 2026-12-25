@@ -43,10 +43,9 @@ document.querySelectorAll("[data-template]").forEach(button=>button.addEventList
 document.querySelector("#draft-reset").addEventListener("click",()=>{editor.value=draftTemplates[activeDraftType];title.value=activeDraftType+" — খসড়া";updateCount();showToast("নির্বাচিত কাঠামো পুনরায় বসানো হয়েছে")});
 document.querySelector("#draft-copy").addEventListener("click",async()=>{const combined=title.value.trim()+"\n\n"+editor.value;try{await navigator.clipboard.writeText(combined);showToast("খসড়া কপি হয়েছে")}catch(error){editor.focus();editor.select();showToast("কপি করতে ব্যর্থ—লেখা নির্বাচন করা হয়েছে, ম্যানুয়ালি কপি করুন") }});
 }
-function navigate(page){page=syncPage(page);if(page==="new-document"){renderDocumentWorkspace()}else if(page==="dashboard"){pageContent.innerHTML=dashboardMarkup;bindDashboardActions()}else if(page!=="dashboard"){pageContent.innerHTML=`<section class="workspace-page"><div class="workspace-heading"><div><p class="eyebrow">PHASE 1 PLACEHOLDER</p><h1>${pageLabels[page]}</h1><p class="subtitle">এই অংশটি পরবর্তী উন্নয়ন ধাপে তৈরি হবে।</p></div></div><div class="workspace-notice"><span>ⓘ</span><p>এই ফিচারটি এখনো কার্যকর নয়।</p></div><button class="workspace-btn secondary" type="button" data-go="dashboard">ড্যাশবোর্ডে ফিরুন</button></section>`;}closeMenu();if(location.hash!=="#"+page)location.hash=page}
-function bindDashboardActions(){document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.go)))}
+function renderPage(page){page=syncPage(page);if(page==="new-document"){renderDocumentWorkspace()}else if(page==="dashboard"){pageContent.innerHTML=dashboardMarkup}else{pageContent.innerHTML=`<section class="workspace-page"><div class="workspace-heading"><div><p class="eyebrow">PHASE 1 PLACEHOLDER</p><h1>${pageLabels[page]}</h1><p class="subtitle">এই অংশটি পরবর্তী উন্নয়ন ধাপে তৈরি হবে।</p></div></div><div class="workspace-notice"><span>ⓘ</span><p>এই ফিচারটি এখনো কার্যকর নয়।</p></div><button class="workspace-btn secondary" type="button" data-go="dashboard">ড্যাশবোর্ডে ফিরুন</button></section>`}}
+function navigate(page){page=syncPage(page);closeMenu();if(location.hash==="#"+page)renderPage(page);else location.hash=page}
 document.querySelectorAll(".nav-link[data-page]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();navigate(link.dataset.page)}));
-bindDashboardActions();
 document.addEventListener("click",event=>{const go=event.target.closest("[data-go]");if(go&&!go.closest("#sidebar")){navigate(go.dataset.go)}});
 menuToggle.addEventListener("click",()=>sidebar.classList.contains("open")?closeMenu({restoreFocus:true}):openMenu());
 menuBackdrop.addEventListener("click",()=>closeMenu({restoreFocus:true}));
@@ -57,5 +56,5 @@ function applyTheme(theme,{persist=false}={}){const dark=theme==="dark";document
 let savedTheme=null;try{savedTheme=localStorage.getItem(themeStorageKey)}catch(error){savedTheme=null}
 applyTheme(savedTheme==="dark"?"dark":"light");
 themeToggle.addEventListener("click",()=>{const next=document.body.classList.contains("dark")?"light":"dark";applyTheme(next,{persist:true});showToast(next==="dark"?"Dark theme":"Light theme")});
-window.addEventListener("hashchange",()=>{const page=location.hash.slice(1);syncPage(page);if(page==="dashboard")pageContent.innerHTML=dashboardMarkup;else if(page==="new-document")renderDocumentWorkspace()});
-const initialPage=location.hash.slice(1);syncPage(pageLabels[initialPage]?initialPage:"dashboard");if(initialPage==="new-document")renderDocumentWorkspace();if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#dashboard");
+window.addEventListener("hashchange",()=>renderPage(location.hash.slice(1)));
+const initialPage=location.hash.slice(1);renderPage(pageLabels[initialPage]?initialPage:"dashboard");if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#dashboard");
