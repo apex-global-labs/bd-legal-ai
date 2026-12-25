@@ -119,3 +119,33 @@ test("dashboard loads without third-party network dependencies", async ({ page }
   );
   expect(externalRequests).toEqual([]);
 });
+
+test("document workspace renders Unicode Bengali editor and all document types", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/#new-document");
+  await expect(page.getByRole("heading", { name: "বাংলা নথি প্রস্তুতি" })).toBeVisible();
+  await expect(page.locator("#draft-editor")).toContainText("অভিযোগ রেজিস্টার");
+  await expect(page.locator("[data-template]")).toHaveCount(6);
+  await expect(page.locator("#draft-ai")).toBeDisabled();
+});
+
+test("template selection and reset update editor contents and accessible state", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#new-document");
+  const fir = page.locator("[data-template='FIR']");
+  await fir.click();
+  await expect(fir).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#draft-title")).toHaveValue("FIR — খসড়া");
+  await expect(page.locator("#draft-editor")).toContainText("প্রাথমিক খসড়া কাঠামো");
+  await page.locator("#draft-editor").fill("পরীক্ষামূলক Unicode লেখা: বাংলা যুক্তাক্ষর ক্ষ, জ্ঞ, শ্র।");
+  await page.locator("#draft-reset").click();
+  await expect(page.locator("#draft-editor")).toContainText("প্রাথমিক খসড়া কাঠামো");
+  await expect(page.locator("#draft-count")).toContainText("শব্দ:");
+});
+
+test("document workspace has no horizontal overflow at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#new-document");
+  const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
