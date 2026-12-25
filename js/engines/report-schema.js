@@ -1,0 +1,7 @@
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;if(root)root.BDLegalAIReportSchema=api})(typeof globalThis!=="undefined"?globalThis:null,function(){
+"use strict";
+const REPORT_SCHEMA_VERSION="1.0";
+const LANGUAGES=Object.freeze(["bn-BD","en","bilingual"]);
+function createReport(input={}){return {schemaVersion:REPORT_SCHEMA_VERSION,title:String(input.title||""),language:input.language===undefined?"bn-BD":String(input.language),documentType:String(input.documentType||"other"),metadata:input.metadata&&typeof input.metadata==="object"?{...input.metadata}:{},sections:Array.isArray(input.sections)?input.sections.map(s=>({id:String(s.id||""),heading:String(s.heading||""),body:String(s.body||""),sourceRefs:Array.isArray(s.sourceRefs)?s.sourceRefs.map(String):[]})):[],tables:Array.isArray(input.tables)?input.tables.map(t=>({id:String(t.id||""),title:String(t.title||""),columns:Array.isArray(t.columns)?t.columns.map(c=>({key:String(c.key||""),label:String(c.label||""),type:String(c.type||"text")})):[],rows:Array.isArray(t.rows)?t.rows.map(r=>Array.isArray(r)?r.slice():[]):[]})):[],claims:Array.isArray(input.claims)?input.claims.map(c=>({text:String(c.text||""),sourceRefs:Array.isArray(c.sourceRefs)?c.sourceRefs.map(String):[]})):[],sources:Array.isArray(input.sources)?input.sources.map(s=>({id:String(s.id||""),name:String(s.name||""),pageNumber:Number.isInteger(s.pageNumber)?s.pageNumber:null,kind:String(s.kind||"document")})):[]}} 
+return {REPORT_SCHEMA_VERSION,LANGUAGES,createReport}
+});

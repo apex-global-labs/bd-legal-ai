@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="বাংলাদেশের আইনি ও দাপ্তরিক নথি খসড়া তৈরির সহায়ক অ্যাপ।">
+  <title>BD Legal AI — ড্যাশবোর্ড</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="BD Legal AI হোম"><span class="brand-mark">⚖</span><span><strong>BD Legal AI</strong><small>Legal Drafting Assistant</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" aria-label="প্রধান নেভিগেশন">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> ড্যাশবোর্ড</a>
+        <a class="nav-link" href="#new-document" data-page="new-document"><span>＋</span> নতুন নথি</a>
+        <a class="nav-link" href="#ai-assistant" data-page="ai-assistant"><span>✧</span> AI সহকারী</a>
+        <a class="nav-link" href="#training" data-page="training"><span>▤</span> Training Center</a>
+        <a class="nav-link" href="#knowledge" data-page="knowledge"><span>◫</span> জ্ঞানভান্ডার</a>
+        <a class="nav-link" href="#documents" data-page="documents"><span>▧</span> আমার নথি</a>
+        <a class="nav-link" href="#history" data-page="history"><span>◷</span> ইতিহাস</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="privacy-card"><span class="privacy-icon">◈</span><strong>Privacy-first workspace</strong><p>আপনার নথি গোপন রাখার নকশা। নিরাপত্তা ফিচারগুলো পরবর্তী ধাপে যাচাই হবে।</p></div><a class="nav-link" href="#settings" data-page="settings"><span>⚙</span> সেটিংস</a></div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="মেনু বন্ধ করুন" hidden></button>
+    <main class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="মেনু খুলুন" aria-controls="sidebar" aria-expanded="false">☰</button><div class="breadcrumbs">Workspace <span>/</span> <strong id="page-name">ড্যাশবোর্ড</strong></div><div class="top-actions"><span class="status-pill"><i></i> Local-first লক্ষ্য</span><button class="icon-btn" id="theme-toggle" type="button" aria-label="থিম পরিবর্তন" aria-pressed="false">☼</button><div class="avatar" aria-label="ব্যবহারকারী">BD</div></div></header>
+      <section class="content" id="page-content">
+        <section class="premium-hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="hero-kicker"><span class="hero-kicker-dot"></span> BD LEGAL AI <span class="hero-kicker-line"></span> LEGAL WORKSPACE</div><h1 id="hero-title">আইনি নথি প্রস্তুতিতে<br><span>স্মার্ট সহায়তার</span> নতুন অভিজ্ঞতা</h1><p>বাংলাদেশের আইনি ও দাপ্তরিক নথির কাজ—একটি আধুনিক, সংগঠিত workspace-এ।</p><div class="hero-actions"><button class="hero-cta" data-go="new-document">নথি প্রস্তুতি শুরু করুন <span>↗</span></button><button class="hero-ghost" data-go="ai-assistant">AI সহকারী <span>✧</span></button></div><div class="hero-footnote"><span>✦</span> বাংলা Unicode-first interface <span class="hero-foot-sep">•</span> Phase 1 preview</div></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-orbit orbit-three"></div><div class="hero-core"><div class="hero-core-glow"></div><div class="hero-scale">⚖</div><div class="hero-core-label">LEGAL AI</div></div><div class="hero-float hero-float-doc"><span>▤</span><div><strong>আইনি নথি</strong><small>Draft workspace</small></div><i>✓</i></div><div class="hero-float hero-float-shield"><span>◈</span><div><strong>Privacy-first</strong><small>Local-first লক্ষ্য</small></div></div><div class="hero-float hero-float-spark">✧</div><div class="hero-art-caption">BANGLADESH <span>•</span> LEGAL TECHNOLOGY</div></div></section>
+        <div class="notice"><span>ⓘ</span><div><strong>প্রাথমিক সংস্করণ — Phase 1</strong><p>এখন ড্যাশবোর্ড ও নেভিগেশন তৈরি হচ্ছে। AI লেখা তৈরি, training এবং নথি সংরক্ষণ এখনো সক্রিয় নয়।</p></div></div>
+        <div class="section-heading"><div><h2>Quick actions</h2><p>দ্রুত আপনার কাজ শুরু করুন</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-card primary" data-go="new-document"><span class="quick-icon">＋</span><span><strong>নতুন নথি তৈরি</strong><small>Draft workspace খুলুন</small></span><b>→</b></button>
+          <button class="quick-card" data-go="training"><span class="quick-icon purple">▤</span><span><strong>Training Center</strong><small>নমুনা ও নির্দেশনা ব্যবস্থাপনা</small></span><b>→</b></button>
+          <button class="quick-card" data-go="ai-assistant"><span class="quick-icon teal">✧</span><span><strong>AI সহকারী</strong><small>Assistant interface</small></span><b>→</b></button>
+        </div>
+        <div class="section-heading category-heading"><div><h2>নথির বিভাগ</h2><p>প্রয়োজনীয় document workflow নির্বাচন করুন</p></div><span class="count">৬টি বিভাগ</span></div>
+        <div class="category-grid">
+          <button class="category-card" data-go="new-document"><span class="category-icon blue">CR</span><strong>CR নথি</strong><small>Complaint Register</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-go="new-document"><span class="category-icon violet">GR</span><strong>GR নথি</strong><small>General Register</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-go="new-document"><span class="category-icon rose">FIR</span><strong>FIR</strong><small>First Information Report</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-go="new-document"><span class="category-icon amber">CD</span><strong>CD / Case Diary</strong><small>Case diary draft</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-go="new-document"><span class="category-icon green">AP</span><strong>আবেদন</strong><small>Applications</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-go="new-document"><span class="category-icon slate">DOC</span><strong>অন্যান্য নথি</strong><small>Official documents</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="bottom-grid"><section class="panel"><div class="panel-heading"><div><h2>Recent documents</h2><p>সাম্প্রতিক কাজের তালিকা</p></div><span class="muted-tag">শূন্য</span></div><div class="empty-state"><div class="empty-icon">▧</div><strong>এখনো কোনো নথি নেই</strong><p>Phase 2 থেকে নথি সংরক্ষণের ফিচার যোগ হবে।</p></div></section><section class="panel progress-panel"><div class="panel-heading"><div><h2>Project roadmap</h2><p>ধাপে ধাপে উন্নয়ন</p></div><span class="phase-tag">Phase 1</span></div><div class="roadmap"><div class="road-item current"><i></i><div><strong>Foundation & Dashboard</strong><small>UI scaffold in progress</small></div></div><div class="road-item"><i></i><div><strong>Training system</strong><small>PDF, DOCX, TXT, instructions</small></div></div><div class="road-item"><i></i><div><strong>Knowledge & local AI</strong><small>IndexedDB and local inference</small></div></div><div class="road-item"><i></i><div><strong>Document editor & export</strong><small>Draft workflows and export</small></div></div></div></section></div>
+        <footer>BD Legal AI <span>•</span> বাংলা Unicode-first <span>•</span> Interface preview</footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
