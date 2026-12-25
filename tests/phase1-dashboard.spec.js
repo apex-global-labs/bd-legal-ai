@@ -149,3 +149,40 @@ test("document workspace has no horizontal overflow at 375px", async ({ page }) 
   const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+test("explicit local save, restore and delete work without auto-saving", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#new-document");
+  await page.evaluate(() => localStorage.clear());
+  const editor = page.locator("#draft-editor");
+  await editor.fill("গোপনীয়তা যাচাই: বাংলা Unicode খসড়া");
+  await expect(page.locator("#draft-save")).toBeVisible();
+  await page.locator("#draft-save").click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("bd-legal-ai-local-draft-v1"))).toContain("গোপনীয়তা যাচাই");
+  await editor.fill("পরিবর্তিত অস্থায়ী লেখা");
+  await page.locator("#draft-load").click();
+  await expect(editor).toHaveValue("গোপনীয়তা যাচাই: বাংলা Unicode খসড়া");
+  await page.locator("#draft-delete").click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("bd-legal-ai-local-draft-v1"))).toBeNull();
+});
+
+test("workspace TXT export creates a UTF-8 text download", async ({ page }) => {
+  await page.goto("/#new-document");
+  await page.locator("#draft-title").fill("বাংলা খসড়া");
+  await page.locator("#draft-editor").fill("বাংলা Unicode যুক্তাক্ষর ক্ষ, জ্ঞ, শ্র");
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#draft-export").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("বাংলা খসড়া.txt");
+});
+
+test("workspace local draft controls remain usable at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#new-document");
+  for (const id of ["draft-save", "draft-load", "draft-delete", "draft-export"]) {
+    await expect(page.locator("#"+id)).toBeVisible();
+    await expect(page.locator("#"+id)).toBeEnabled();
+  }
+  const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
