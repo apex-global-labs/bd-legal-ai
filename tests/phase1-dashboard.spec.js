@@ -225,7 +225,7 @@ test("DOCX import preserves paragraph breaks and Bengali Unicode", async ({ page
 
 test("PDF text import keeps UTF-16 Bengali text and rejects scanned or unsupported PDFs", async ({ page }) => {
   await page.goto("/#new-document");
-  const pdf = "%PDF-1.4\n1 0 obj << /Length 48 >> stream\nBT <FEFF09AC09BE09A209CD09AF> Tj ET\nendstream\nendobj\n%%EOF";
+  const pdf = "%PDF-1.4\n1 0 obj << /Length 48 >> stream\nBT <FEFF09AC09BE098209B209BE> Tj ET\nendstream\nendobj\n%%EOF";
   await page.locator("#document-import").setInputFiles({ name: "unicode.pdf", mimeType: "application/pdf", buffer: Buffer.from(pdf, "latin1") });
   await page.locator("#document-import-btn").click();
   await expect(page.locator("#draft-editor")).toHaveValue("বাংলা");
