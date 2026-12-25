@@ -2,15 +2,18 @@
 
 বাংলাদেশের আইনি ও দাপ্তরিক নথি খসড়া তৈরিতে সহায়ক একটি free-first, local-first Progressive Web App (PWA)।
 
-## ভাষা ও ফন্ট নীতি
-- মূল ডেটা, search, copy এবং storage: বাংলা Unicode।
-- SutonnyOMJ/Bijoy legacy encoding ব্যবহারের আগে Unicode↔Bijoy conversion ও rendering যাচাই আবশ্যক।
+## ভাষা নীতি
+- মূল লেখা, input, copy, search এবং ভবিষ্যৎ dataset: বাংলা Unicode (UTF-8)।
+- Bijoy legacy encoding এবং SutonnyOMJ font support এই প্রকল্পের scope-এ নেই।
 - ব্যক্তিগত বা গোপন case file public repository-তে রাখা যাবে না।
 
 ## Phase 1 — Foundation & Dashboard
 Responsive dashboard shell, navigation, document-category overview, roadmap, theme toggle, and mobile sidebar have been scaffolded. Non-dashboard pages are explicit UI placeholders.
 
-**Not implemented yet:** AI text generation, training ingestion, persistent knowledge, case-document workflows, encrypted storage, DOCX/PDF export, and offline service worker. UI must not imply these are functional.
+**Not implemented yet:** AI text generation, operational training ingestion/runtime, persistent knowledge, case-document workflows, encrypted storage, DOCX/PDF export, and offline service worker. UI must not imply these are functional.
+
+## ভবিষ্যৎ Training প্রস্তুতি
+Future AI training workflow, dataset record proposal, review gates, privacy safeguards এবং Training Center-এর scope `docs/training-readiness.md`-এ নথিভুক্ত। এখন কোনো model training চলছে না বা training pipeline operational নয়।
 
 ## লক্ষ্য
 - Android ও Windows-এ responsive PWA
