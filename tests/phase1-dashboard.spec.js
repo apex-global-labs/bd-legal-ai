@@ -220,7 +220,7 @@ test("DOCX import preserves paragraph breaks and Bengali Unicode", async ({ page
   const xml = '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>মামলার বিবরণ</w:t></w:r></w:p><w:p><w:r><w:t>প্রথম অনুচ্ছেদ</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p><w:r><w:t>তারিখ</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>বিবরণ</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:p><w:r><w:t>২৫/১২/২০২৬</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>ঘটনার নোট</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>দ্বিতীয় অনুচ্ছেদ</w:t></w:r></w:p></w:body></w:document>';
   await page.locator("#document-import").setInputFiles({ name: "case.docx", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", buffer: makeStoredDocxFixture(xml) });
   await page.locator("#document-import-btn").click();
-  await expect(page.locator("#draft-editor")).toHaveValue("প্রথম অনুচ্ছেদ\nদ্বিতীয় অনুচ্ছেদ");
+  await expect(page.locator("#draft-editor")).toHaveValue("# মামলার বিবরণ\n\nপ্রথম অনুচ্ছেদ\n\n| তারিখ | বিবরণ |\n| ২৫/১২/২০২৬ | ঘটনার নোট |\n\nদ্বিতীয় অনুচ্ছেদ");
 });
 
 test("PDF text import keeps UTF-16 Bengali text and rejects scanned or unsupported PDFs", async ({ page }) => {
