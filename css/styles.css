@@ -194,3 +194,12 @@ body.dark .future-ai-note p{color:#a6b2d7}
 @media(max-width:720px){.workspace-heading{display:block}.workspace-status{display:inline-flex;margin-top:14px}.template-panel,.editor-panel{padding:15px}.template-list{grid-template-columns:1fr 1fr}.draft-editor{min-height:260px}.editor-actions{justify-content:stretch}.workspace-btn{flex:1 1 auto}}
 @media(max-width:390px){.template-list{grid-template-columns:1fr}.editor-top{display:block}.editor-badge{display:inline-flex;margin-top:12px}.workspace-notice{padding:12px}.editor-actions .workspace-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.workspace-page,.template-choice,.workspace-btn{animation:none!important;transition:none!important}}
+
+/* Phase 2 — explicit device-local draft controls */
+.editor-actions{justify-content:flex-start}
+.editor-actions .workspace-btn{min-height:40px;box-shadow:0 3px 10px rgba(40,55,95,.08)}
+.editor-actions .workspace-btn:focus-visible{outline:3px solid #8493ff;outline-offset:3px}
+body.dark .editor-actions .workspace-btn.secondary{box-shadow:0 3px 12px rgba(0,0,0,.18)}
+@media(max-width:720px){.editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.editor-actions .workspace-btn{width:100%;min-width:0;padding-inline:8px}}
+@media(max-width:390px){.editor-actions{grid-template-columns:1fr}.editor-actions .workspace-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.editor-actions .workspace-btn{transition:none!important;transform:none!important}}
