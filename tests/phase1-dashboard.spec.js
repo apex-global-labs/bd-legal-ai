@@ -186,3 +186,75 @@ test("workspace local draft controls remain usable at 375px", async ({ page }) =
   const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+function makeStoredDocxFixture(xml) {
+  const encoder = new TextEncoder();
+  const name = encoder.encode("word/document.xml");
+  const data = encoder.encode(xml);
+  const local = new Uint8Array(30 + name.length + data.length);
+  const lv = new DataView(local.buffer);
+  lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true);
+  lv.setUint16(26, name.length, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+  local.set(name, 30); local.set(data, 30 + name.length);
+  const central = new Uint8Array(46 + name.length); const cv = new DataView(central.buffer);
+  cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+  cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true); cv.setUint16(28, name.length, true);
+  central.set(name, 46);
+  const end = new Uint8Array(22); const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, 1, true); ev.setUint16(10, 1, true);
+  ev.setUint32(12, central.length, true); ev.setUint32(16, local.length, true);
+  return Buffer.concat([Buffer.from(local), Buffer.from(central), Buffer.from(end)]);
+}
+
+test("TXT import preserves Bengali UTF-8 content locally", async ({ page }) => {
+  await page.goto("/#new-document");
+  await page.locator("#document-import").setInputFiles({ name: "বাংলা-নথি.txt", mimeType: "text/plain", buffer: Buffer.from("বাংলা Unicode: ক্ষ, জ্ঞ, শ্র", "utf8") });
+  await page.locator("#document-import-btn").click();
+  await expect(page.locator("#draft-editor")).toHaveValue("বাংলা Unicode: ক্ষ, জ্ঞ, শ্র");
+  await expect(page.locator("#draft-title")).toHaveValue("বাংলা-নথি");
+  await expect(page.locator("#import-status")).toContainText("Import সম্পন্ন");
+});
+
+test("DOCX import preserves paragraph breaks and Bengali Unicode", async ({ page }) => {
+  await page.goto("/#new-document");
+  const xml = '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>প্রথম অনুচ্ছেদ</w:t></w:r></w:p><w:p><w:r><w:t>দ্বিতীয় অনুচ্ছেদ</w:t></w:r></w:p></w:body></w:document>';
+  await page.locator("#document-import").setInputFiles({ name: "case.docx", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", buffer: makeStoredDocxFixture(xml) });
+  await page.locator("#document-import-btn").click();
+  await expect(page.locator("#draft-editor")).toHaveValue("প্রথম অনুচ্ছেদ\nদ্বিতীয় অনুচ্ছেদ");
+});
+
+test("PDF text import keeps UTF-16 Bengali text and rejects scanned or unsupported PDFs", async ({ page }) => {
+  await page.goto("/#new-document");
+  const pdf = "%PDF-1.4\n1 0 obj << /Length 48 >> stream\nBT <FEFF09AC09BE09A209CD09AF> Tj ET\nendstream\nendobj\n%%EOF";
+  await page.locator("#document-import").setInputFiles({ name: "unicode.pdf", mimeType: "application/pdf", buffer: Buffer.from(pdf, "latin1") });
+  await page.locator("#document-import-btn").click();
+  await expect(page.locator("#draft-editor")).toHaveValue("বাংলা");
+  await page.locator("#document-import").setInputFiles({ name: "scan.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n%%EOF") });
+  await page.locator("#document-import-btn").click();
+  await expect(page.locator("#import-status")).toContainText(/scanned|unsupported/i);
+});
+
+test("import validates empty, unsupported and oversized files", async ({ page }) => {
+  await page.goto("/#new-document");
+  await page.locator("#document-import").setInputFiles({ name: "empty.txt", mimeType: "text/plain", buffer: Buffer.alloc(0) });
+  await page.locator("#document-import-btn").click();
+  await expect(page.locator("#import-status")).toContainText("খালি");
+  await page.locator("#document-import").setInputFiles({ name: "image.png", mimeType: "image/png", buffer: Buffer.from("not-an-image") });
+  await page.locator("#document-import-btn").click();
+  await expect(page.locator("#import-status")).toContainText("শুধু PDF");
+  await page.locator("#document-import").setInputFiles({ name: "large.txt", mimeType: "text/plain", buffer: Buffer.alloc(10 * 1024 * 1024 + 1, 65) });
+  await page.locator("#document-import-btn").click();
+  await expect(page.locator("#import-status")).toContainText("10 MB");
+});
+
+test("structured legal template library keeps all six document categories available", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#new-document");
+  for (const label of ["CR নথি", "GR নথি", "FIR", "CD / Case Diary", "আবেদন", "অন্যান্য নথি"]) {
+    await expect(page.locator("[data-template]").filter({ hasText: label })).toBeVisible();
+  }
+  await page.locator("[data-template='CD / Case Diary']").click();
+  await expect(page.locator("#draft-editor")).toContainText("তদন্ত কার্যক্রমের নোট");
+  const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
