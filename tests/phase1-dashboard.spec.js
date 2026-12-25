@@ -136,10 +136,10 @@ test("template selection and reset update editor contents and accessible state",
   await fir.click();
   await expect(fir).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#draft-title")).toHaveValue("FIR — খসড়া");
-  await expect(page.locator("#draft-editor")).toContainText("প্রাথমিক খসড়া কাঠামো");
+  await expect(page.locator("#draft-editor")).toHaveValue(/FIR — প্রাথমিক খসড়া কাঠামো/);
   await page.locator("#draft-editor").fill("পরীক্ষামূলক Unicode লেখা: বাংলা যুক্তাক্ষর ক্ষ, জ্ঞ, শ্র।");
   await page.locator("#draft-reset").click();
-  await expect(page.locator("#draft-editor")).toContainText("প্রাথমিক খসড়া কাঠামো");
+  await expect(page.locator("#draft-editor")).toHaveValue(/FIR — প্রাথমিক খসড়া কাঠামো/);
   await expect(page.locator("#draft-count")).toContainText("শব্দ:");
 });
 
